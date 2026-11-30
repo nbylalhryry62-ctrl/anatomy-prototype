@@ -10,7 +10,7 @@ Arabic RTL interface, local 3D skeleton, orbit/pinch zoom, tap selection, select
 
 ## Build
 
-Flutter 3.50.1 stable, Java 17. CI creates the Android scaffold, enables Flutter GPU, initializes flutter_scene, analyzes, tests, validates GLB and builds the APK. The initial APK is debug-key signed by Flutter's scaffold for testing, not Play Store distribution. CI publishes a prerelease inside this private repository, not a public release.
+Flutter 3.50.1 stable, Java 17. CI creates the Android scaffold, enables Flutter GPU, initializes flutter_scene, analyzes, tests, validates GLB and builds the APK. The initial APK is debug-key signed by Flutter's scaffold for testing, not Play Store distribution. CI publishes a prerelease inside this private repository, not a public release. The redundant Actions artifact upload is omitted because the account artifact-storage quota is full; private release assets provide the download route.
 
 ```
 flutter create . --platforms=android --org app.nabil.anatomy
