@@ -1,0 +1,1416 @@
+[
+{
+"node": 0,
+"name": "atlas",
+"fma": "FMA12519",
+"file": "FJ3176",
+"triangles": 2094
+},
+{
+"node": 1,
+"name": "axis",
+"fma": "FMA12520",
+"file": "FJ3177",
+"triangles": 2288
+},
+{
+"node": 2,
+"name": "body of sternum",
+"fma": "FMA7487",
+"file": "FJ3178",
+"triangles": 4646
+},
+{
+"node": 3,
+"name": "distal phalanx of left big toe",
+"fma": "FMA32651",
+"file": "FJ3182",
+"triangles": 378
+},
+{
+"node": 4,
+"name": "distal phalanx of left fourth toe",
+"fma": "FMA32657",
+"file": "FJ3181",
+"triangles": 226
+},
+{
+"node": 5,
+"name": "distal phalanx of left index finger",
+"fma": "FMA23953",
+"file": "FJ3183",
+"triangles": 328
+},
+{
+"node": 6,
+"name": "distal phalanx of left little finger",
+"fma": "FMA23959",
+"file": "FJ3184",
+"triangles": 198
+},
+{
+"node": 7,
+"name": "distal phalanx of left little toe",
+"fma": "FMA32659",
+"file": "FJ3185",
+"triangles": 220
+},
+{
+"node": 8,
+"name": "distal phalanx of left middle finger",
+"fma": "FMA23955",
+"file": "FJ3186",
+"triangles": 266
+},
+{
+"node": 9,
+"name": "distal phalanx of left ring finger",
+"fma": "FMA23957",
+"file": "FJ3187",
+"triangles": 196
+},
+{
+"node": 10,
+"name": "distal phalanx of left second toe",
+"fma": "FMA32653",
+"file": "FJ3179",
+"triangles": 240
+},
+{
+"node": 11,
+"name": "distal phalanx of left third toe",
+"fma": "FMA32655",
+"file": "FJ3180",
+"triangles": 336
+},
+{
+"node": 12,
+"name": "distal phalanx of left thumb",
+"fma": "FMA23951",
+"file": "FJ3188",
+"triangles": 270
+},
+{
+"node": 13,
+"name": "distal phalanx of right big toe",
+"fma": "FMA32650",
+"file": "FJ3192",
+"triangles": 440
+},
+{
+"node": 14,
+"name": "distal phalanx of right fourth toe",
+"fma": "FMA32656",
+"file": "FJ3191",
+"triangles": 244
+},
+{
+"node": 15,
+"name": "distal phalanx of right index finger",
+"fma": "FMA24460",
+"file": "FJ3193",
+"triangles": 210
+},
+{
+"node": 16,
+"name": "distal phalanx of right little finger",
+"fma": "FMA24463",
+"file": "FJ3194",
+"triangles": 188
+},
+{
+"node": 17,
+"name": "distal phalanx of right little toe",
+"fma": "FMA32658",
+"file": "FJ3195",
+"triangles": 210
+},
+{
+"node": 18,
+"name": "distal phalanx of right middle finger",
+"fma": "FMA24461",
+"file": "FJ3196",
+"triangles": 174
+},
+{
+"node": 19,
+"name": "distal phalanx of right ring finger",
+"fma": "FMA24462",
+"file": "FJ3197",
+"triangles": 112
+},
+{
+"node": 20,
+"name": "distal phalanx of right second toe",
+"fma": "FMA32652",
+"file": "FJ3189",
+"triangles": 200
+},
+{
+"node": 21,
+"name": "distal phalanx of right third toe",
+"fma": "FMA32654",
+"file": "FJ3190",
+"triangles": 260
+},
+{
+"node": 22,
+"name": "distal phalanx of right thumb",
+"fma": "FMA24459",
+"file": "FJ3198",
+"triangles": 240
+},
+{
+"node": 23,
+"name": "eighth thoracic vertebra",
+"fma": "FMA9991",
+"file": "FJ3174",
+"triangles": 2424
+},
+{
+"node": 24,
+"name": "eleventh thoracic vertebra",
+"fma": "FMA10059",
+"file": "FJ3155",
+"triangles": 2674
+},
+{
+"node": 25,
+"name": "ethmoid",
+"fma": "FMA52740",
+"file": "FJ3199",
+"triangles": 22276
+},
+{
+"node": 26,
+"name": "fifth cervical vertebra",
+"fma": "FMA12523",
+"file": "FJ3167",
+"triangles": 2196
+},
+{
+"node": 27,
+"name": "fifth lumbar vertebra",
+"fma": "FMA13076",
+"file": "FJ3168",
+"triangles": 3892
+},
+{
+"node": 28,
+"name": "fifth thoracic vertebra",
+"fma": "FMA9922",
+"file": "FJ3169",
+"triangles": 2280
+},
+{
+"node": 29,
+"name": "first lumbar vertebra",
+"fma": "FMA13072",
+"file": "FJ3157",
+"triangles": 2972
+},
+{
+"node": 30,
+"name": "first thoracic vertebra",
+"fma": "FMA9165",
+"file": "FJ3158",
+"triangles": 1700
+},
+{
+"node": 31,
+"name": "fourth cervical vertebra",
+"fma": "FMA12522",
+"file": "FJ3164",
+"triangles": 2410
+},
+{
+"node": 32,
+"name": "fourth lumbar vertebra",
+"fma": "FMA13075",
+"file": "FJ3165",
+"triangles": 3512
+},
+{
+"node": 33,
+"name": "fourth thoracic vertebra",
+"fma": "FMA9248",
+"file": "FJ3166",
+"triangles": 2066
+},
+{
+"node": 34,
+"name": "frontal bone",
+"fma": "FMA52734",
+"file": "FJ3200",
+"triangles": 14510
+},
+{
+"node": 35,
+"name": "hyoid bone",
+"fma": "FMA52749",
+"file": "FJ3201",
+"triangles": 1196
+},
+{
+"node": 36,
+"name": "hyoid bone",
+"fma": "FMA52749",
+"file": "FJ2772",
+"triangles": 1196
+},
+{
+"node": 37,
+"name": "left calcaneus",
+"fma": "FMA24498",
+"file": "FJ3256",
+"triangles": 1288
+},
+{
+"node": 38,
+"name": "left capitate",
+"fma": "FMA24447",
+"file": "FJ3257",
+"triangles": 402
+},
+{
+"node": 39,
+"name": "left clavicle",
+"fma": "FMA13323",
+"file": "FJ3237",
+"triangles": 1176
+},
+{
+"node": 40,
+"name": "left cuboid bone",
+"fma": "FMA24529",
+"file": "FJ3258",
+"triangles": 886
+},
+{
+"node": 41,
+"name": "left eighth rib",
+"fma": "FMA8310",
+"file": "FJ3235",
+"triangles": 8336
+},
+{
+"node": 42,
+"name": "left eleventh rib",
+"fma": "FMA8532",
+"file": "FJ3226",
+"triangles": 4866
+},
+{
+"node": 43,
+"name": "left femur",
+"fma": "FMA24475",
+"file": "FJ3259",
+"triangles": 3204
+},
+{
+"node": 44,
+"name": "left fibula",
+"fma": "FMA24481",
+"file": "FJ3260",
+"triangles": 1124
+},
+{
+"node": 45,
+"name": "left fifth metacarpal bone",
+"fma": "FMA24473",
+"file": "FJ3252",
+"triangles": 500
+},
+{
+"node": 46,
+"name": "left fifth metatarsal bone",
+"fma": "FMA24516",
+"file": "FJ3253",
+"triangles": 864
+},
+{
+"node": 47,
+"name": "left fifth rib",
+"fma": "FMA8093",
+"file": "FJ3232",
+"triangles": 9710
+},
+{
+"node": 48,
+"name": "left first metacarpal bone",
+"fma": "FMA24465",
+"file": "FJ3240",
+"triangles": 578
+},
+{
+"node": 49,
+"name": "left first metatarsal bone",
+"fma": "FMA24508",
+"file": "FJ3241",
+"triangles": 1172
+},
+{
+"node": 50,
+"name": "left first rib",
+"fma": "FMA7987",
+"file": "FJ3228",
+"triangles": 3276
+},
+{
+"node": 51,
+"name": "left fourth metacarpal bone",
+"fma": "FMA24471",
+"file": "FJ3249",
+"triangles": 528
+},
+{
+"node": 52,
+"name": "left fourth metatarsal bone",
+"fma": "FMA24514",
+"file": "FJ3250",
+"triangles": 772
+},
+{
+"node": 53,
+"name": "left fourth rib",
+"fma": "FMA8148",
+"file": "FJ3231",
+"triangles": 8850
+},
+{
+"node": 54,
+"name": "left hamate",
+"fma": "FMA24449",
+"file": "FJ3261",
+"triangles": 452
+},
+{
+"node": 55,
+"name": "left hip bone",
+"fma": "FMA16587",
+"file": "FJ3288",
+"triangles": 2332
+},
+{
+"node": 56,
+"name": "left humerus",
+"fma": "FMA23131",
+"file": "FJ3262",
+"triangles": 3844
+},
+{
+"node": 57,
+"name": "left inferior nasal concha",
+"fma": "FMA54738",
+"file": "FJ3263",
+"triangles": 738
+},
+{
+"node": 58,
+"name": "left intermediate cuneiform bone",
+"fma": "FMA24524",
+"file": "FJ3264",
+"triangles": 466
+},
+{
+"node": 59,
+"name": "left lacrimal bone",
+"fma": "FMA53646",
+"file": "FJ3265",
+"triangles": 640
+},
+{
+"node": 60,
+"name": "left lateral cuneiform bone",
+"fma": "FMA24526",
+"file": "FJ3267",
+"triangles": 680
+},
+{
+"node": 61,
+"name": "left lunate",
+"fma": "FMA24438",
+"file": "FJ3268",
+"triangles": 314
+},
+{
+"node": 62,
+"name": "left maxilla",
+"fma": "FMA53650",
+"file": "FJ3269",
+"triangles": 5198
+},
+{
+"node": 63,
+"name": "left medial cuneiform bone",
+"fma": "FMA24522",
+"file": "FJ3271",
+"triangles": 996
+},
+{
+"node": 64,
+"name": "left nasal bone",
+"fma": "FMA53648",
+"file": "FJ3272",
+"triangles": 438
+},
+{
+"node": 65,
+"name": "left ninth rib",
+"fma": "FMA8391",
+"file": "FJ3236",
+"triangles": 7576
+},
+{
+"node": 66,
+"name": "left palatine bone",
+"fma": "FMA53656",
+"file": "FJ3273",
+"triangles": 1938
+},
+{
+"node": 67,
+"name": "left parietal bone",
+"fma": "FMA52789",
+"file": "FJ3274",
+"triangles": 13210
+},
+{
+"node": 68,
+"name": "left patella",
+"fma": "FMA24487",
+"file": "FJ3275",
+"triangles": 310
+},
+{
+"node": 69,
+"name": "left pisiform",
+"fma": "FMA24442",
+"file": "FJ3276",
+"triangles": 210
+},
+{
+"node": 70,
+"name": "left radius",
+"fma": "FMA23465",
+"file": "FJ3277",
+"triangles": 632
+},
+{
+"node": 71,
+"name": "left scaphoid",
+"fma": "FMA24436",
+"file": "FJ3278",
+"triangles": 312
+},
+{
+"node": 72,
+"name": "left scapula",
+"fma": "FMA13396",
+"file": "FJ3279",
+"triangles": 28106
+},
+{
+"node": 73,
+"name": "left second metacarpal bone",
+"fma": "FMA24467",
+"file": "FJ3243",
+"triangles": 774
+},
+{
+"node": 74,
+"name": "left second metatarsal bone",
+"fma": "FMA24510",
+"file": "FJ3244",
+"triangles": 774
+},
+{
+"node": 75,
+"name": "left second rib",
+"fma": "FMA8012",
+"file": "FJ3229",
+"triangles": 5594
+},
+{
+"node": 76,
+"name": "left seventh rib",
+"fma": "FMA8256",
+"file": "FJ3234",
+"triangles": 10032
+},
+{
+"node": 77,
+"name": "left sixth rib",
+"fma": "FMA8202",
+"file": "FJ3233",
+"triangles": 10264
+},
+{
+"node": 78,
+"name": "left talus",
+"fma": "FMA24483",
+"file": "FJ3280",
+"triangles": 1356
+},
+{
+"node": 79,
+"name": "left temporal bone",
+"fma": "FMA52739",
+"file": "FJ3281",
+"triangles": 4936
+},
+{
+"node": 80,
+"name": "left tenth rib",
+"fma": "FMA8472",
+"file": "FJ3225",
+"triangles": 6826
+},
+{
+"node": 81,
+"name": "left third metacarpal bone",
+"fma": "FMA24469",
+"file": "FJ3246",
+"triangles": 708
+},
+{
+"node": 82,
+"name": "left third metatarsal bone",
+"fma": "FMA24512",
+"file": "FJ3247",
+"triangles": 742
+},
+{
+"node": 83,
+"name": "left third rib",
+"fma": "FMA8039",
+"file": "FJ3230",
+"triangles": 7254
+},
+{
+"node": 84,
+"name": "left tibia",
+"fma": "FMA24478",
+"file": "FJ3282",
+"triangles": 1692
+},
+{
+"node": 85,
+"name": "left trapezium",
+"fma": "FMA24444",
+"file": "FJ3283",
+"triangles": 356
+},
+{
+"node": 86,
+"name": "left trapezoid",
+"fma": "FMA24445",
+"file": "FJ3284",
+"triangles": 398
+},
+{
+"node": 87,
+"name": "left triquetral",
+"fma": "FMA24440",
+"file": "FJ3285",
+"triangles": 304
+},
+{
+"node": 88,
+"name": "left twelfth rib",
+"fma": "FMA8534",
+"file": "FJ3227",
+"triangles": 2818
+},
+{
+"node": 89,
+"name": "left ulna",
+"fma": "FMA23468",
+"file": "FJ3286",
+"triangles": 824
+},
+{
+"node": 90,
+"name": "left zygomatic bone",
+"fma": "FMA52893",
+"file": "FJ3287",
+"triangles": 1434
+},
+{
+"node": 91,
+"name": "mandible",
+"fma": "FMA52748",
+"file": "FJ3289",
+"triangles": 5576
+},
+{
+"node": 92,
+"name": "manubrium",
+"fma": "FMA7486",
+"file": "FJ3290",
+"triangles": 2546
+},
+{
+"node": 93,
+"name": "middle phalanx of left fourth toe",
+"fma": "FMA32647",
+"file": "FJ3295",
+"triangles": 284
+},
+{
+"node": 94,
+"name": "middle phalanx of left index finger",
+"fma": "FMA23938",
+"file": "FJ3296",
+"triangles": 306
+},
+{
+"node": 95,
+"name": "middle phalanx of left little finger",
+"fma": "FMA23944",
+"file": "FJ3297",
+"triangles": 254
+},
+{
+"node": 96,
+"name": "middle phalanx of left little toe",
+"fma": "FMA230988",
+"file": "FJ3298",
+"triangles": 226
+},
+{
+"node": 97,
+"name": "middle phalanx of left middle finger",
+"fma": "FMA23940",
+"file": "FJ3299",
+"triangles": 384
+},
+{
+"node": 98,
+"name": "middle phalanx of left ring finger",
+"fma": "FMA23942",
+"file": "FJ3291",
+"triangles": 340
+},
+{
+"node": 99,
+"name": "middle phalanx of left second toe",
+"fma": "FMA32643",
+"file": "FJ3293",
+"triangles": 324
+},
+{
+"node": 100,
+"name": "middle phalanx of left third toe",
+"fma": "FMA32645",
+"file": "FJ3294",
+"triangles": 294
+},
+{
+"node": 101,
+"name": "middle phalanx of right fourth toe",
+"fma": "FMA32646",
+"file": "FJ3302",
+"triangles": 350
+},
+{
+"node": 102,
+"name": "middle phalanx of right index finger",
+"fma": "FMA24455",
+"file": "FJ3303",
+"triangles": 264
+},
+{
+"node": 103,
+"name": "middle phalanx of right little finger",
+"fma": "FMA24458",
+"file": "FJ3304",
+"triangles": 208
+},
+{
+"node": 104,
+"name": "middle phalanx of right little toe",
+"fma": "FMA230986",
+"file": "FJ3305",
+"triangles": 136
+},
+{
+"node": 105,
+"name": "middle phalanx of right middle finger",
+"fma": "FMA24456",
+"file": "FJ3306",
+"triangles": 342
+},
+{
+"node": 106,
+"name": "middle phalanx of right ring finger",
+"fma": "FMA24457",
+"file": "FJ3292",
+"triangles": 316
+},
+{
+"node": 107,
+"name": "middle phalanx of right second toe",
+"fma": "FMA32642",
+"file": "FJ3300",
+"triangles": 264
+},
+{
+"node": 108,
+"name": "middle phalanx of right third toe",
+"fma": "FMA32644",
+"file": "FJ3301",
+"triangles": 292
+},
+{
+"node": 109,
+"name": "navicular bone of left foot",
+"fma": "FMA24501",
+"file": "FJ3307",
+"triangles": 744
+},
+{
+"node": 110,
+"name": "navicular bone of right foot",
+"fma": "FMA24500",
+"file": "FJ3308",
+"triangles": 716
+},
+{
+"node": 111,
+"name": "ninth thoracic vertebra",
+"fma": "FMA10014",
+"file": "FJ3175",
+"triangles": 2586
+},
+{
+"node": 112,
+"name": "occipital bone",
+"fma": "FMA52735",
+"file": "FJ3309",
+"triangles": 12450
+},
+{
+"node": 113,
+"name": "proximal phalanx of left big toe",
+"fma": "FMA43254",
+"file": "FJ3329",
+"triangles": 516
+},
+{
+"node": 114,
+"name": "proximal phalanx of left fourth toe",
+"fma": "FMA32639",
+"file": "FJ3312",
+"triangles": 438
+},
+{
+"node": 115,
+"name": "proximal phalanx of left index finger",
+"fma": "FMA71915",
+"file": "FJ3313",
+"triangles": 392
+},
+{
+"node": 116,
+"name": "proximal phalanx of left little finger",
+"fma": "FMA66791",
+"file": "FJ3314",
+"triangles": 274
+},
+{
+"node": 117,
+"name": "proximal phalanx of left little toe",
+"fma": "FMA32641",
+"file": "FJ3315",
+"triangles": 396
+},
+{
+"node": 118,
+"name": "proximal phalanx of left middle finger",
+"fma": "FMA71908",
+"file": "FJ3316",
+"triangles": 460
+},
+{
+"node": 119,
+"name": "proximal phalanx of left ring finger",
+"fma": "FMA71916",
+"file": "FJ3317",
+"triangles": 376
+},
+{
+"node": 120,
+"name": "proximal phalanx of left second toe",
+"fma": "FMA32635",
+"file": "FJ3328",
+"triangles": 380
+},
+{
+"node": 121,
+"name": "proximal phalanx of left third toe",
+"fma": "FMA32637",
+"file": "FJ3311",
+"triangles": 408
+},
+{
+"node": 122,
+"name": "proximal phalanx of left thumb",
+"fma": "FMA65470",
+"file": "FJ3318",
+"triangles": 346
+},
+{
+"node": 123,
+"name": "proximal phalanx of right big toe",
+"fma": "FMA43253",
+"file": "FJ3310",
+"triangles": 486
+},
+{
+"node": 124,
+"name": "proximal phalanx of right fourth toe",
+"fma": "FMA32638",
+"file": "FJ3321",
+"triangles": 438
+},
+{
+"node": 125,
+"name": "proximal phalanx of right index finger",
+"fma": "FMA24451",
+"file": "FJ3322",
+"triangles": 386
+},
+{
+"node": 126,
+"name": "proximal phalanx of right little finger",
+"fma": "FMA24454",
+"file": "FJ3323",
+"triangles": 314
+},
+{
+"node": 127,
+"name": "proximal phalanx of right little toe",
+"fma": "FMA32640",
+"file": "FJ3324",
+"triangles": 406
+},
+{
+"node": 128,
+"name": "proximal phalanx of right middle finger",
+"fma": "FMA24452",
+"file": "FJ3325",
+"triangles": 458
+},
+{
+"node": 129,
+"name": "proximal phalanx of right ring finger",
+"fma": "FMA24453",
+"file": "FJ3326",
+"triangles": 376
+},
+{
+"node": 130,
+"name": "proximal phalanx of right second toe",
+"fma": "FMA32634",
+"file": "FJ3319",
+"triangles": 414
+},
+{
+"node": 131,
+"name": "proximal phalanx of right third toe",
+"fma": "FMA32636",
+"file": "FJ3320",
+"triangles": 422
+},
+{
+"node": 132,
+"name": "proximal phalanx of right thumb",
+"fma": "FMA24450",
+"file": "FJ3327",
+"triangles": 318
+},
+{
+"node": 133,
+"name": "right calcaneus",
+"fma": "FMA24497",
+"file": "FJ3360",
+"triangles": 1262
+},
+{
+"node": 134,
+"name": "right capitate",
+"fma": "FMA24446",
+"file": "FJ3361",
+"triangles": 428
+},
+{
+"node": 135,
+"name": "right clavicle",
+"fma": "FMA13322",
+"file": "FJ3362",
+"triangles": 1146
+},
+{
+"node": 136,
+"name": "right cuboid bone",
+"fma": "FMA24528",
+"file": "FJ3364",
+"triangles": 932
+},
+{
+"node": 137,
+"name": "right eighth rib",
+"fma": "FMA8283",
+"file": "FJ3347",
+"triangles": 8336
+},
+{
+"node": 138,
+"name": "right eleventh rib",
+"fma": "FMA8531",
+"file": "FJ3331",
+"triangles": 4866
+},
+{
+"node": 139,
+"name": "right femur",
+"fma": "FMA24474",
+"file": "FJ3365",
+"triangles": 3102
+},
+{
+"node": 140,
+"name": "right fibula",
+"fma": "FMA24480",
+"file": "FJ3366",
+"triangles": 1142
+},
+{
+"node": 141,
+"name": "right fifth metacarpal bone",
+"fma": "FMA24472",
+"file": "FJ3358",
+"triangles": 506
+},
+{
+"node": 142,
+"name": "right fifth metatarsal bone",
+"fma": "FMA24515",
+"file": "FJ3359",
+"triangles": 794
+},
+{
+"node": 143,
+"name": "right fifth rib",
+"fma": "FMA8066",
+"file": "FJ3342",
+"triangles": 9710
+},
+{
+"node": 144,
+"name": "right first metacarpal bone",
+"fma": "FMA24464",
+"file": "FJ3350",
+"triangles": 566
+},
+{
+"node": 145,
+"name": "right first metatarsal bone",
+"fma": "FMA24507",
+"file": "FJ3351",
+"triangles": 1122
+},
+{
+"node": 146,
+"name": "right first rib",
+"fma": "FMA7857",
+"file": "FJ3334",
+"triangles": 3276
+},
+{
+"node": 147,
+"name": "right fourth metacarpal bone",
+"fma": "FMA24470",
+"file": "FJ3356",
+"triangles": 536
+},
+{
+"node": 148,
+"name": "right fourth metatarsal bone",
+"fma": "FMA24513",
+"file": "FJ3357",
+"triangles": 674
+},
+{
+"node": 149,
+"name": "right fourth rib",
+"fma": "FMA7957",
+"file": "FJ3340",
+"triangles": 8832
+},
+{
+"node": 150,
+"name": "right hamate",
+"fma": "FMA24448",
+"file": "FJ3367",
+"triangles": 522
+},
+{
+"node": 151,
+"name": "right hip bone",
+"fma": "FMA16586",
+"file": "FJ3152",
+"triangles": 2374
+},
+{
+"node": 152,
+"name": "right humerus",
+"fma": "FMA23130",
+"file": "FJ3368",
+"triangles": 3784
+},
+{
+"node": 153,
+"name": "right inferior nasal concha",
+"fma": "FMA54737",
+"file": "FJ3369",
+"triangles": 714
+},
+{
+"node": 154,
+"name": "right intermediate cuneiform bone",
+"fma": "FMA24523",
+"file": "FJ3370",
+"triangles": 450
+},
+{
+"node": 155,
+"name": "right lacrimal bone",
+"fma": "FMA53645",
+"file": "FJ3371",
+"triangles": 702
+},
+{
+"node": 156,
+"name": "right lateral cuneiform bone",
+"fma": "FMA24525",
+"file": "FJ3373",
+"triangles": 626
+},
+{
+"node": 157,
+"name": "right lunate",
+"fma": "FMA24437",
+"file": "FJ3374",
+"triangles": 332
+},
+{
+"node": 158,
+"name": "right maxilla",
+"fma": "FMA53649",
+"file": "FJ3375",
+"triangles": 5324
+},
+{
+"node": 159,
+"name": "right medial cuneiform bone",
+"fma": "FMA24521",
+"file": "FJ3377",
+"triangles": 952
+},
+{
+"node": 160,
+"name": "right nasal bone",
+"fma": "FMA53647",
+"file": "FJ3378",
+"triangles": 416
+},
+{
+"node": 161,
+"name": "right ninth rib",
+"fma": "FMA8364",
+"file": "FJ3348",
+"triangles": 7576
+},
+{
+"node": 162,
+"name": "right palatine bone",
+"fma": "FMA53655",
+"file": "FJ3379",
+"triangles": 1736
+},
+{
+"node": 163,
+"name": "right parietal bone",
+"fma": "FMA52788",
+"file": "FJ3380",
+"triangles": 13002
+},
+{
+"node": 164,
+"name": "right patella",
+"fma": "FMA24486",
+"file": "FJ3381",
+"triangles": 306
+},
+{
+"node": 165,
+"name": "right pisiform",
+"fma": "FMA24441",
+"file": "FJ3382",
+"triangles": 190
+},
+{
+"node": 166,
+"name": "right radius",
+"fma": "FMA23464",
+"file": "FJ3349",
+"triangles": 672
+},
+{
+"node": 167,
+"name": "right scaphoid",
+"fma": "FMA24435",
+"file": "FJ3383",
+"triangles": 322
+},
+{
+"node": 168,
+"name": "right scapula",
+"fma": "FMA13395",
+"file": "FJ3384",
+"triangles": 26172
+},
+{
+"node": 169,
+"name": "right second metacarpal bone",
+"fma": "FMA24466",
+"file": "FJ3352",
+"triangles": 748
+},
+{
+"node": 170,
+"name": "right second metatarsal bone",
+"fma": "FMA24509",
+"file": "FJ3353",
+"triangles": 752
+},
+{
+"node": 171,
+"name": "right second rib",
+"fma": "FMA7882",
+"file": "FJ3336",
+"triangles": 5594
+},
+{
+"node": 172,
+"name": "right seventh rib",
+"fma": "FMA8229",
+"file": "FJ3346",
+"triangles": 10032
+},
+{
+"node": 173,
+"name": "right sixth rib",
+"fma": "FMA8175",
+"file": "FJ3344",
+"triangles": 10246
+},
+{
+"node": 174,
+"name": "right talus",
+"fma": "FMA24482",
+"file": "FJ3385",
+"triangles": 1380
+},
+{
+"node": 175,
+"name": "right temporal bone",
+"fma": "FMA52738",
+"file": "FJ3386",
+"triangles": 4928
+},
+{
+"node": 176,
+"name": "right tenth rib",
+"fma": "FMA8445",
+"file": "FJ3330",
+"triangles": 6820
+},
+{
+"node": 177,
+"name": "right third metacarpal bone",
+"fma": "FMA24468",
+"file": "FJ3354",
+"triangles": 702
+},
+{
+"node": 178,
+"name": "right third metatarsal bone",
+"fma": "FMA24511",
+"file": "FJ3355",
+"triangles": 700
+},
+{
+"node": 179,
+"name": "right third rib",
+"fma": "FMA7909",
+"file": "FJ3338",
+"triangles": 7254
+},
+{
+"node": 180,
+"name": "right tibia",
+"fma": "FMA24477",
+"file": "FJ3387",
+"triangles": 1664
+},
+{
+"node": 181,
+"name": "right trapezium",
+"fma": "FMA24443",
+"file": "FJ3388",
+"triangles": 434
+},
+{
+"node": 182,
+"name": "right trapezoid",
+"fma": "FMA23725",
+"file": "FJ3389",
+"triangles": 360
+},
+{
+"node": 183,
+"name": "right triquetral",
+"fma": "FMA24439",
+"file": "FJ3390",
+"triangles": 170
+},
+{
+"node": 184,
+"name": "right twelfth rib",
+"fma": "FMA8533",
+"file": "FJ3332",
+"triangles": 2818
+},
+{
+"node": 185,
+"name": "right ulna",
+"fma": "FMA23467",
+"file": "FJ3391",
+"triangles": 834
+},
+{
+"node": 186,
+"name": "right zygomatic bone",
+"fma": "FMA52892",
+"file": "FJ3392",
+"triangles": 1556
+},
+{
+"node": 187,
+"name": "sacrum",
+"fma": "FMA16202",
+"file": "FJ3393",
+"triangles": 9922
+},
+{
+"node": 188,
+"name": "second lumbar vertebra",
+"fma": "FMA13073",
+"file": "FJ3159",
+"triangles": 3214
+},
+{
+"node": 189,
+"name": "second thoracic vertebra",
+"fma": "FMA9187",
+"file": "FJ3160",
+"triangles": 1938
+},
+{
+"node": 190,
+"name": "seventh cervical vertebra",
+"fma": "FMA12525",
+"file": "FJ3172",
+"triangles": 1820
+},
+{
+"node": 191,
+"name": "seventh thoracic vertebra",
+"fma": "FMA9968",
+"file": "FJ3173",
+"triangles": 2574
+},
+{
+"node": 192,
+"name": "sixth cervical vertebra",
+"fma": "FMA12524",
+"file": "FJ3170",
+"triangles": 2374
+},
+{
+"node": 193,
+"name": "sixth thoracic vertebra",
+"fma": "FMA9945",
+"file": "FJ3171",
+"triangles": 2248
+},
+{
+"node": 194,
+"name": "sphenoid bone",
+"fma": "FMA52736",
+"file": "FJ3394",
+"triangles": 8154
+},
+{
+"node": 195,
+"name": "tenth thoracic vertebra",
+"fma": "FMA10037",
+"file": "FJ3154",
+"triangles": 2790
+},
+{
+"node": 196,
+"name": "third cervical vertebra",
+"fma": "FMA12521",
+"file": "FJ3161",
+"triangles": 2030
+},
+{
+"node": 197,
+"name": "third lumbar vertebra",
+"fma": "FMA13074",
+"file": "FJ3162",
+"triangles": 3272
+},
+{
+"node": 198,
+"name": "third thoracic vertebra",
+"fma": "FMA9209",
+"file": "FJ3163",
+"triangles": 2038
+},
+{
+"node": 199,
+"name": "twelfth thoracic vertebra",
+"fma": "FMA10081",
+"file": "FJ3156",
+"triangles": 2772
+},
+{
+"node": 200,
+"name": "vomer",
+"fma": "FMA9710",
+"file": "FJ3395",
+"triangles": 7218
+},
+{
+"node": 201,
+"name": "xiphoid process",
+"fma": "FMA7488",
+"file": "FJ3153",
+"triangles": 922
+}
+]

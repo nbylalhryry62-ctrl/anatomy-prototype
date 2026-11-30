@@ -1,0 +1,48 @@
+name: Verify and build Android prototype
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - name: Generate Android scaffold
+        run: |
+          flutter create . --platforms=android --project-name anatomy_prototype --org app.nabil.anatomy
+          python3 tool/configure_android.py
+      - run: flutter pub get
+      - run: dart run flutter_scene:init --no-skills
+      - run: dart format lib test
+      - run: flutter analyze
+      - run: flutter test
+      - name: Validate GLB and catalogue
+        run: |
+          npm install --no-save gltf-validator
+          node tool/validate.cjs
+      - name: Build release APK
+        run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anatomy-prototype-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: prototype-v0.1.0
+          name: Anatomy Prototype v0.1.0
+          prerelease: true
+          body: Private experimental skeleton viewer. Not medically validated. Install and test on a physical Android device before expansion.
+          files: build/app/outputs/flutter-apk/app-release.apk
