@@ -276,6 +276,15 @@ class _SkeletonPageState extends State<SkeletonPage> {
       ),
       actions: [
         IconButton(
+          onPressed: () => showLicensePage(
+            context: context,
+            applicationName: 'Anatomy Prototype',
+            applicationVersion: '0.1.0',
+          ),
+          icon: const Icon(Icons.description_outlined),
+          tooltip: 'تراخيص المكتبات',
+        ),
+        IconButton(
           onPressed: about,
           icon: const Icon(Icons.info_outline),
           tooltip: 'المصدر وحدود الدقة',
