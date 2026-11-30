@@ -68,7 +68,7 @@ class _SkeletonPageState extends State<SkeletonPage> {
     orbit = fs.OrbitCameraController(
       target: vm.Vector3(0, .78, .10),
       distance: 2.8,
-      azimuth: 3.14159265,
+      azimuth: 0,
       polar: 0,
       minDistance: .25,
       maxDistance: 5,
@@ -95,6 +95,13 @@ class _SkeletonPageState extends State<SkeletonPage> {
           throw StateError('Missing mesh ${parts[i].fma}');
         }
         nodes[parts[i].index] = node;
+        final boneMaterial = fs.PhysicallyBasedMaterial()
+          ..baseColorFactor = vm.Vector4(.68, .61, .48, 1)
+          ..roughnessFactor = .72
+          ..metallicFactor = 0;
+        for (final primitive in node.mesh!.primitives) {
+          primitive.material = boneMaterial;
+        }
       }
       highlight = fs.PhysicallyBasedMaterial()
         ..baseColorFactor = vm.Vector4(.22, .90, .73, 1)
