@@ -24,6 +24,7 @@ jobs:
         run: |
           flutter create . --platforms=android --project-name anatomy_prototype --org app.nabil.anatomy
           python3 tool/configure_android.py
+          rm -f test/widget_test.dart
       - run: flutter pub get
       - run: dart run flutter_scene:init --no-skills
       - run: dart format lib test
