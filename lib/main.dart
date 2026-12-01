@@ -1,10 +1,12 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_scene/scene.dart' as fs;
-import 'package:vector_math/vector_math.dart' as vm;
+
 import 'part.dart';
+import 'scenes/saved_scene.dart';
+import 'scenes/scene_store.dart';
+import 'ui/strings.dart';
+import 'viewer/scene_controller.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,7 +21,7 @@ class AnatomyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
-    title: 'Anatomy | أطلس العظام',
+    title: 'Anatomy | ${S.appTitle}',
     locale: const Locale('ar'),
     supportedLocales: const [Locale('ar'), Locale('en')],
     localizationsDelegates: GlobalMaterialLocalizations.delegates,
@@ -45,107 +47,27 @@ class SkeletonPage extends StatefulWidget {
 }
 
 class _SkeletonPageState extends State<SkeletonPage> {
-  final fs.Scene scene = fs.Scene();
-  final camera = fs.CameraComponent(activateOnMount: true);
-  late fs.OrbitCameraController orbit;
-  fs.Node? cameraNode;
-  final Map<int, fs.Node> nodes = {};
-  List<BonePart> parts = [];
-  final Set<int> hidden = {};
-  BonePart? selected;
-  String? error;
-  bool ready = false;
-  final Map<fs.MeshPrimitive, fs.Material> originals = {};
-  late fs.PhysicallyBasedMaterial highlight;
+  final controller = SceneController();
+  final SceneStore store = SceneStore(SharedPrefsSceneKv());
+
   @override
   void initState() {
     super.initState();
-    load();
+    controller.load();
   }
 
-  void resetCamera() {
-    if (cameraNode != null) scene.remove(cameraNode!);
-    orbit = fs.OrbitCameraController(
-      target: vm.Vector3(0, .78, .10),
-      distance: 2.8,
-      azimuth: 0,
-      polar: 0,
-      minDistance: .25,
-      maxDistance: 5,
-    );
-    cameraNode = fs.Node()
-      ..addComponent(camera)
-      ..addComponent(orbit);
-    scene.add(cameraNode!);
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
   }
 
-  Future<void> load() async {
-    try {
-      await fs.Scene.initializeStaticResources();
-      final raw =
-          jsonDecode(await rootBundle.loadString('assets/data/parts.json'))
-              as List;
-      parts = raw
-          .map((e) => BonePart.fromJson(e as Map<String, dynamic>))
-          .toList();
-      final model = await fs.Node.fromGlbAsset('assets/models/skeleton.glb');
-      for (var i = 0; i < raw.length; i++) {
-        final node = model.getChildByName(raw[i]['file'] as String);
-        if (node == null || node.mesh == null) {
-          throw StateError('Missing mesh ${parts[i].fma}');
-        }
-        nodes[parts[i].index] = node;
-        final boneMaterial = fs.PhysicallyBasedMaterial()
-          ..baseColorFactor = vm.Vector4(.68, .61, .48, 1)
-          ..roughnessFactor = .72
-          ..metallicFactor = 0;
-        for (final primitive in node.mesh!.primitives) {
-          primitive.material = boneMaterial;
-        }
-      }
-      highlight = fs.PhysicallyBasedMaterial()
-        ..baseColorFactor = vm.Vector4(.22, .90, .73, 1)
-        ..roughnessFactor = .55
-        ..metallicFactor = 0;
-      scene.add(model);
-      resetCamera();
-      if (mounted) setState(() => ready = true);
-    } catch (e) {
-      if (mounted) setState(() => error = e.toString());
-    }
-  }
-
-  void select(BonePart? part) {
-    for (final entry in originals.entries) {
-      entry.key.material = entry.value;
-    }
-    originals.clear();
-    if (part != null) {
-      for (final primitive in nodes[part.index]!.mesh!.primitives) {
-        originals[primitive] = primitive.material;
-        primitive.material = highlight;
-      }
-    }
-    setState(() => selected = part);
-  }
-
-  void pick(Offset point, Size size) {
-    final hit = scene.raycast(camera.toCamera().screenPointToRay(point, size));
-    if (hit == null) {
-      select(null);
-      return;
-    }
-    final entries = nodes.entries.where((e) => identical(e.value, hit.node));
-    if (entries.isNotEmpty) {
-      select(parts.firstWhere((p) => p.index == entries.first.key));
-    }
-  }
-
-  void restore() {
-    for (final node in nodes.values) {
-      node.visible = true;
-    }
-    setState(hidden.clear);
+  void snack(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(message), duration: const Duration(seconds: 2)),
+      );
   }
 
   void catalogue() {
@@ -156,7 +78,9 @@ class _SkeletonPageState extends State<SkeletonPage> {
       showDragHandle: true,
       builder: (sheetContext) => StatefulBuilder(
         builder: (context, update) {
-          final filtered = parts.where((p) => p.matches(query)).toList();
+          final filtered = controller.parts
+              .where((p) => p.matches(query))
+              .toList();
           return SizedBox(
             height: MediaQuery.sizeOf(context).height * .76,
             child: Padding(
@@ -169,7 +93,7 @@ class _SkeletonPageState extends State<SkeletonPage> {
               child: Column(
                 children: [
                   const Text(
-                    'دليل الأجزاء',
+                    S.catalogue,
                     style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 12),
@@ -178,7 +102,7 @@ class _SkeletonPageState extends State<SkeletonPage> {
                     onChanged: (v) => update(() => query = v),
                     decoration: const InputDecoration(
                       prefixIcon: Icon(Icons.search),
-                      hintText: 'Search name / FMA',
+                      hintText: S.searchHint,
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -195,15 +119,125 @@ class _SkeletonPageState extends State<SkeletonPage> {
                             textDirection: TextDirection.ltr,
                           ),
                           leading: Icon(
-                            hidden.contains(p.index)
+                            controller.hidden.contains(p.index)
                                 ? Icons.visibility_off_outlined
                                 : Icons.radio_button_unchecked,
                           ),
                           onTap: () {
-                            nodes[p.index]!.visible = true;
-                            hidden.remove(p.index);
-                            select(p);
+                            controller.showPart(p);
+                            controller.select(p);
                             Navigator.pop(sheetContext);
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  void scenes() {
+    final nameField = TextEditingController();
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (context, update) {
+          Future<void> refresh() async => update(() {});
+          return SizedBox(
+            height: MediaQuery.sizeOf(context).height * .76,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                18,
+                0,
+                18,
+                MediaQuery.viewInsetsOf(context).bottom + 12,
+              ),
+              child: Column(
+                children: [
+                  const Text(
+                    S.scenesTitle,
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: nameField,
+                          decoration: const InputDecoration(
+                            hintText: S.sceneNameHint,
+                            border: OutlineInputBorder(),
+                            isDense: true,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      FilledButton(
+                        onPressed: () async {
+                          final saved = await store.add(
+                            name: nameField.text,
+                            camera: controller.currentPose(),
+                            hidden: controller.hidden,
+                            selected: controller.selected?.index,
+                          );
+                          nameField.clear();
+                          await refresh();
+                          if (context.mounted) {
+                            snack('${S.snackSaved} «${saved.name}»');
+                          }
+                        },
+                        child: const Text(S.save),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Expanded(
+                    child: FutureBuilder<List<SavedScene>>(
+                      future: store.list(),
+                      builder: (context, snapshot) {
+                        final list = snapshot.data ?? [];
+                        if (list.isEmpty) {
+                          return const Center(child: Text(S.scenesEmpty));
+                        }
+                        return ListView.builder(
+                          itemCount: list.length,
+                          itemBuilder: (context, index) {
+                            final s = list[index];
+                            final when = DateTime.fromMillisecondsSinceEpoch(
+                              s.createdAt,
+                            );
+                            return ListTile(
+                              title: Text(s.name),
+                              subtitle: Text(
+                                '${when.year}/${when.month}/${when.day} '
+                                '${when.hour}:${when.minute.toString().padLeft(2, '0')}',
+                              ),
+                              trailing: IconButton(
+                                icon: const Icon(Icons.delete_outline),
+                                tooltip: S.deleteScene,
+                                onPressed: () async {
+                                  await store.delete(s.id);
+                                  await refresh();
+                                  snack(S.snackDeleted);
+                                },
+                              ),
+                              onTap: () {
+                                controller.applySaved(
+                                  s.camera,
+                                  s.hidden,
+                                  s.selected,
+                                );
+                                Navigator.pop(sheetContext);
+                                snack(S.snackApplied);
+                              },
+                            );
                           },
                         );
                       },
@@ -250,7 +284,7 @@ class _SkeletonPageState extends State<SkeletonPage> {
               ),
               SizedBox(height: 18),
               Text(
-                'تعمل الأصول محلياً دون تنزيل النموذج. جودة الأداء ودقة اللمس تحتاجان اختباراً على الهاتف الفعلي.',
+                'تعمل الأصول محلياً دون تنزيل النموذج، وتُحفظ مشاهدك على جهازك فقط. جودة الأداء ودقة اللمس تحتاجان اختباراً على الهاتف الفعلي.',
               ),
             ],
           ),
@@ -258,6 +292,7 @@ class _SkeletonPageState extends State<SkeletonPage> {
       ),
     ),
   );
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
@@ -265,11 +300,11 @@ class _SkeletonPageState extends State<SkeletonPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'أطلس العظام',
+            S.appTitle,
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 23),
           ),
           Text(
-            'ANATOMY  /  PROTOTYPE 01',
+            S.appSubtitle,
             style: TextStyle(fontSize: 10, letterSpacing: 2, color: accent),
           ),
         ],
@@ -279,213 +314,276 @@ class _SkeletonPageState extends State<SkeletonPage> {
           onPressed: () => showLicensePage(
             context: context,
             applicationName: 'Anatomy Prototype',
-            applicationVersion: '0.1.0',
+            applicationVersion: '0.2.0',
           ),
           icon: const Icon(Icons.description_outlined),
-          tooltip: 'تراخيص المكتبات',
+          tooltip: S.licenses,
         ),
         IconButton(
           onPressed: about,
           icon: const Icon(Icons.info_outline),
-          tooltip: 'المصدر وحدود الدقة',
+          tooltip: S.about,
         ),
       ],
     ),
     body: SafeArea(
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-            child: Row(
-              children: [
-                const Icon(Icons.science_outlined, color: accent, size: 18),
-                const SizedBox(width: 8),
-                const Expanded(
-                  child: Text(
-                    'الهيكل العظمي  ·  نموذج تعليمي تجريبي',
-                    style: TextStyle(fontSize: 12),
-                  ),
+      child: ListenableBuilder(
+        listenable: controller,
+        builder: (context, _) {
+          final selected = controller.selected;
+          return Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 8,
                 ),
-                Text(
-                  '${nodes.length} جزء',
-                  style: const TextStyle(color: accent, fontSize: 12),
+                child: Row(
+                  children: [
+                    const Icon(Icons.science_outlined, color: accent, size: 18),
+                    const SizedBox(width: 8),
+                    const Expanded(
+                      child: Text(S.headerLine, style: TextStyle(fontSize: 12)),
+                    ),
+                    Text(
+                      '${controller.nodes.length} ${S.partCountSuffix}',
+                      style: const TextStyle(color: accent, fontSize: 12),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 12),
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(28),
-                gradient: const RadialGradient(
-                  colors: [Color(0xFF1A3540), ink],
-                  radius: .9,
-                ),
-                border: Border.all(color: const Color(0xFF24404B)),
               ),
-              child: error != null
-                  ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.error_outline, size: 36),
-                            const Text('تعذّر تحميل العرض ثلاثي الأبعاد'),
-                            const SizedBox(height: 12),
-                            SelectableText(
-                              error!,
-                              textDirection: TextDirection.ltr,
-                            ),
-                          ],
+              Expanded(child: viewer()),
+              partCard(selected),
+              controls(),
+            ],
+          );
+        },
+      ),
+    ),
+  );
+
+  Widget viewer() {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12),
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(28),
+        gradient: const RadialGradient(
+          colors: [Color(0xFF1A3540), ink],
+          radius: .9,
+        ),
+        border: Border.all(color: const Color(0xFF24404B)),
+      ),
+      child: controller.error != null
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.error_outline, size: 36),
+                    const Text(S.loadError),
+                    const SizedBox(height: 12),
+                    SelectableText(
+                      controller.error!,
+                      textDirection: TextDirection.ltr,
+                    ),
+                  ],
+                ),
+              ),
+            )
+          : !controller.ready
+          ? const Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircularProgressIndicator(),
+                  SizedBox(height: 16),
+                  Text(S.loading),
+                ],
+              ),
+            )
+          : LayoutBuilder(
+              builder: (context, constraints) => Stack(
+                children: [
+                  Positioned.fill(
+                    child: GestureDetector(
+                      onTapUp: (e) =>
+                          controller.pick(e.localPosition, constraints.biggest),
+                      child: fs.CameraControls(
+                        controller: controller.orbit,
+                        child: fs.SceneView(
+                          controller.scene,
+                          errorBuilder: (context, e, retry) =>
+                              Center(child: Text('GPU: $e')),
                         ),
                       ),
-                    )
-                  : !ready
-                  ? const Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          CircularProgressIndicator(),
-                          SizedBox(height: 16),
-                          Text('تجهيز النموذج المحلي…'),
-                        ],
-                      ),
-                    )
-                  : LayoutBuilder(
-                      builder: (context, constraints) => Stack(
-                        children: [
-                          Positioned.fill(
-                            child: GestureDetector(
-                              onTapUp: (e) =>
-                                  pick(e.localPosition, constraints.biggest),
-                              child: fs.CameraControls(
-                                controller: orbit,
-                                child: fs.SceneView(
-                                  scene,
-                                  errorBuilder: (context, e, retry) =>
-                                      Center(child: Text('GPU: $e')),
-                                ),
-                              ),
-                            ),
-                          ),
-                          const Positioned(
-                            top: 16,
-                            right: 16,
-                            child: IgnorePointer(
-                              child: Text(
-                                'اسحب للتدوير\nباعد للتكبير',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  color: Colors.white60,
-                                ),
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            bottom: 12,
-                            left: 12,
-                            child: Column(
-                              children: [
-                                IconButton.filledTonal(
-                                  onPressed: () => orbit.dollyBy(1.5),
-                                  icon: const Icon(Icons.add),
-                                  tooltip: 'تكبير',
-                                ),
-                                const SizedBox(height: 6),
-                                IconButton.filledTonal(
-                                  onPressed: () => orbit.dollyBy(-1.5),
-                                  icon: const Icon(Icons.remove),
-                                  tooltip: 'تصغير',
-                                ),
-                                const SizedBox(height: 6),
-                                IconButton.filledTonal(
-                                  onPressed: () => setState(resetCamera),
-                                  icon: const Icon(Icons.center_focus_strong),
-                                  tooltip: 'إعادة الكاميرا',
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                    ),
+                  ),
+                  const Positioned(
+                    top: 16,
+                    right: 16,
+                    child: IgnorePointer(
+                      child: Text(
+                        S.dragHint,
+                        style: TextStyle(fontSize: 11, color: Colors.white60),
                       ),
                     ),
+                  ),
+                  Positioned(
+                    bottom: 12,
+                    left: 12,
+                    child: Column(
+                      children: [
+                        IconButton.filledTonal(
+                          onPressed: () => controller.orbit.dollyBy(1.5),
+                          icon: const Icon(Icons.add),
+                          tooltip: S.zoomIn,
+                        ),
+                        const SizedBox(height: 6),
+                        IconButton.filledTonal(
+                          onPressed: () => controller.orbit.dollyBy(-1.5),
+                          icon: const Icon(Icons.remove),
+                          tooltip: S.zoomOut,
+                        ),
+                        const SizedBox(height: 6),
+                        IconButton.filledTonal(
+                          onPressed: controller.resetCamera,
+                          icon: const Icon(Icons.center_focus_strong),
+                          tooltip: S.resetCamera,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-            child: Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      selected == null
-                          ? 'المس عظماً لاستكشافه'
-                          : selected!.name,
-                      textDirection: selected == null
-                          ? TextDirection.rtl
-                          : TextDirection.ltr,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w600,
+    );
+  }
+
+  Widget partCard(BonePart? selected) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                selected == null ? S.touchPrompt : selected.name,
+                textDirection: selected == null
+                    ? TextDirection.rtl
+                    : TextDirection.ltr,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 5),
+              Text(
+                selected == null ? S.cataloguePrompt : selected.fma,
+                style: const TextStyle(fontSize: 12, color: accent),
+              ),
+              if (selected != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: FilledButton.tonalIcon(
+                          onPressed: controller.frameSelected,
+                          icon: const Icon(Icons.center_focus_weak, size: 18),
+                          label: const Text(S.framePart),
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      selected == null
-                          ? 'أو اختر جزءاً من الدليل أدناه'
-                          : selected!.fma,
-                      style: const TextStyle(fontSize: 12, color: accent),
-                    ),
-                    if (selected != null)
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: TextButton.icon(
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: FilledButton.tonalIcon(
                           onPressed: () {
-                            final p = selected!;
-                            nodes[p.index]!.visible = false;
-                            hidden.add(p.index);
-                            select(null);
+                            if (controller.isolated) {
+                              controller.exitIsolate();
+                              snack(S.snackUnisolated);
+                            } else {
+                              controller.isolateSelected();
+                              snack(S.snackIsolated);
+                            }
+                          },
+                          icon: Icon(
+                            controller.isolated
+                                ? Icons.fullscreen_exit
+                                : Icons.filter_center_focus,
+                            size: 18,
+                          ),
+                          label: Text(
+                            controller.isolated ? S.exitIsolate : S.isolate,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: () {
+                            controller.hideSelected();
+                            snack(S.snackHidden);
                           },
                           icon: const Icon(
                             Icons.visibility_off_outlined,
                             size: 18,
                           ),
-                          label: const Text('إخفاء الجزء'),
+                          label: const Text(S.hidePart),
                         ),
                       ),
-                  ],
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget controls() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: controller.ready ? catalogue : null,
+                  icon: const Icon(Icons.list_alt),
+                  label: const Text(S.catalogue),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: FilledButton.tonalIcon(
+                  onPressed: controller.ready ? scenes : null,
+                  icon: const Icon(Icons.bookmarks_outlined),
+                  label: const Text(S.scenes),
+                ),
+              ),
+            ],
+          ),
+          if (controller.hidden.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: controller.restoreAll,
+                  icon: const Icon(Icons.visibility_outlined, size: 18),
+                  label: Text('${S.showAll} (${controller.hidden.length})'),
                 ),
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-            child: Row(
-              children: [
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: ready ? catalogue : null,
-                    icon: const Icon(Icons.list_alt),
-                    label: const Text('دليل الأجزاء'),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                OutlinedButton(
-                  onPressed: hidden.isEmpty ? null : restore,
-                  child: Text('إظهار الكل (${hidden.length})'),
-                ),
-              ],
-            ),
-          ),
         ],
       ),
-    ),
-  );
+    );
+  }
 }

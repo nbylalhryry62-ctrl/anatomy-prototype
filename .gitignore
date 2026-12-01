@@ -6,3 +6,6 @@ android/
 web/
 .idea/
 *.iml
+node_modules/
+.flutter-plugins-dependencies
+.metadata

@@ -39,8 +39,8 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           target_commitish: ${{ github.sha }}
-          tag_name: prototype-v0.1.0
-          name: Anatomy Prototype v0.1.0
+          tag_name: prototype-v0.2.0
+          name: Anatomy Prototype v0.2.0
           prerelease: true
-          body: Private experimental skeleton viewer. Not medically validated. Install and test on a physical Android device before expansion.
+          body: Experimental skeleton viewer with part framing, isolate toggle and on-device saved scenes. Not medically validated. Install and test on a physical Android device before expansion.
           files: build/app/outputs/flutter-apk/app-release.apk

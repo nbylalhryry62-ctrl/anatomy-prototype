@@ -1,7 +1,7 @@
 name: anatomy_prototype
 description: Private standalone 3D skeleton study prototype.
 publish_to: none
-version: 0.1.0+1
+version: 0.2.0+2
 environment:
   sdk: '>=3.10.0 <4.0.0'
 dependencies:
@@ -10,6 +10,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_scene: 0.24.6
+  shared_preferences: ^2.5.3
   hooks: ^2.2.0
   vector_math: ^2.2.0
 dev_dependencies:

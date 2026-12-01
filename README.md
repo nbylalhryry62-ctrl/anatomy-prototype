@@ -1,10 +1,12 @@
 # Anatomy Prototype
 
-Private, standalone Flutter skeleton viewer. This repository does not change the Nabil app or the admission portal.
+Standalone Flutter skeleton viewer. This repository does not change the Nabil app or the admission portal.
 
 ## Scope
 
 Arabic RTL interface, local 3D skeleton, orbit/pinch zoom, tap selection, selected-bone highlight, English source label and FMA identifier, name/FMA search, individual hide, restore all, camera reset and attribution.
+
+v0.2.0 adds: tap a selected part (or تركيز) to frame it, عزل/فك العزل isolate toggle, saved scenes (camera pose, hidden parts and selection, persisted locally via shared_preferences) and an Arabic UI polish pass. Saved scenes stay on the device; nothing is uploaded.
 
 202 source mesh parts, not a claim of a complete skeleton. The catalogue has two entries called hyoid bone, distinguished by unique source file IDs. Coccyx, ear ossicles and sesamoids were not identified in the selected source. No clinical/anatomical expert review has been performed. This is not a diagnostic tool.
 
